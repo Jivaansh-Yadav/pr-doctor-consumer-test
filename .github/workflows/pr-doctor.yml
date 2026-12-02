@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: Jivaansh-Yadav/pr-doctor/packages/action@v0.2.2
+      - uses: Jivaansh-Yadav/pr-doctor/packages/action@v0.2.3
         with:
           llm-api-key: ${{ secrets.OPENAI_API_KEY }}
           fail-on: critical
