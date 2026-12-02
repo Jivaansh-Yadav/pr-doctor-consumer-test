@@ -1,0 +1,26 @@
+name: PR Doctor
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+
+concurrency:
+  group: pr-doctor-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: Jivaansh-Yadav/pr-doctor/packages/action@v0.2.0
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          fail-on: critical
