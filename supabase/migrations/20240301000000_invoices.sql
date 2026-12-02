@@ -4,3 +4,5 @@ create table invoices (
   total_cents integer not null,
   created_at timestamptz not null default now()
 );
+
+alter table invoices enable row level security;
